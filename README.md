@@ -3,7 +3,7 @@
 A single-file, static personal portfolio website for a recent **BSc Computer Science** graduate.
 Light, modern, academic theme — built with plain HTML, CSS, and vanilla JavaScript. No build step, no dependencies.
 
-🌐 **Live:** https://app1.eduaiblr.in
+🌐 **Live:** https://student.omapps.in
 
 > ⚠️ The content (name, links, projects, contact details) is **demo data** for the persona
 > "Riya Sharma". Search-and-replace the placeholders to make it your own.

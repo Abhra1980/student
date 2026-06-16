@@ -698,6 +698,27 @@
       const subj = d.get("subject") || "Portfolio enquiry";
       window.location.href = `mailto:riya.sharma@example.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
     });
+
+    /* visitor beacon -> server geolocates the IP and emails the site owner.
+       The server does dedupe + bot filtering; failures are ignored silently. */
+    (function () {
+      try {
+        const meta = {
+          url: location.href,
+          ref: document.referrer || "(direct)",
+          tz: (Intl.DateTimeFormat().resolvedOptions().timeZone) || "",
+          lang: navigator.language || "",
+          screen: screen.width + "x" + screen.height,
+          ts: new Date().toISOString()
+        };
+        fetch("/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(meta),
+          keepalive: true
+        }).catch(function () {});
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>

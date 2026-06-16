@@ -1,0 +1,19 @@
+[Unit]
+Description=student.omapps.in visitor tracker (geo-email notifier)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/student-track.env
+WorkingDirectory=/opt/student-track
+ExecStart=/usr/bin/python3 /opt/student-track/track.py
+Restart=always
+RestartSec=3
+# light hardening
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
